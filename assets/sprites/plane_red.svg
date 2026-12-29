@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 120 70">
+  <!-- Red Stunt Jet -->
+  <polygon points="14,16 36,30 18,34" fill="#B91C1C" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M12 36 Q16 26 42 26 L98 30 Q114 33 114 37 Q114 42 96 45 L32 45 Q12 45 12 36 Z" fill="#EF4444" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="48,38 72,38 42,58 30,56" fill="#DC2626" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M62 27 Q80 18 92 29 L62 30 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+  <line x1="22" y1="36" x2="88" y2="36" stroke="#FEF08A" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

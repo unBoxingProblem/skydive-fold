@@ -3,84 +3,211 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests;"
+  >
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>SkyDive Fold | Toofan Studio</title>
-  <meta name="description" content="Official home page, privacy policy, terms of service, and account deletion information for SkyDive Fold by Toofan Studio.">
+  <meta name="description" content="SkyDive Fold by Toofan Studio — fast-paced paper plane arcade flight across 3 chaotic maps, global leaderboards, and transparent player privacy.">
   <link rel="icon" type="image/png" href="assets/skydive-fold-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <script src="scripts/storm-shader.js" defer></script>
+  <script src="scripts/studio-ui.js" defer></script>
 </head>
 <body>
+  <canvas id="storm-shader" class="shader-canvas" aria-hidden="true"></canvas>
+  <div class="atmosphere-grid" aria-hidden="true"></div>
+
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="site-header">
     <div class="header-inner">
       <a class="brand-link" href="index.html">
-        <img src="assets/toofan-emblem.svg" alt="" width="36" height="36">
+        <img src="assets/toofan-emblem.svg" alt="" width="40" height="40">
         <span>
           SkyDive Fold
           <span class="brand-studio">Toofan Studio</span>
         </span>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav-list">
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="delete-account.html">Delete Account</a></li>
-          <li><a href="terms.html">Terms</a></li>
-        </ul>
-      </nav>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="delete-account.html">Delete Account</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </nav>
+        <button id="fx-toggle-btn" class="fx-btn" type="button">Pause 3D FX</button>
+      </div>
     </div>
   </header>
 
   <main class="main-content">
     <section class="hero-card">
-      <div class="hero-grid">
-        <img
-          class="hero-icon"
-          src="assets/skydive-fold-icon.png"
-          alt="SkyDive Fold mobile game app icon showing a folded white paper plane in blue sky"
-          width="104"
-          height="104"
-          fetchpriority="high"
-        >
+      <div class="hero-studio-grid">
         <div>
-          <p class="eyebrow">Toofan Studio</p>
-          <h1 id="main-content" tabindex="-1">SkyDive Fold</h1>
+          <div class="hero-badge-row">
+            <span class="studio-pill">Toofan Studio</span>
+            <span class="studio-pill cyan">Arcade Flyer • Android</span>
+          </div>
+          <h1 id="main-content" class="hero-title-gradient" tabindex="-1">SkyDive Fold</h1>
           <p class="lead">
-            SkyDive Fold is an original arcade flyer by Toofan Studio. Pilot handcrafted paper planes across sunny skies, chaotic classrooms, and desert storms—dodge hazards, collect coins, unlock planes, and compete on global and friends leaderboards.
+            Fold for speed. Thread impossible gaps. Aim water balloons mid-flight, ride classroom fan updrafts, and race pilots around the world on per-map leaderboards.
           </p>
-          <p class="meta-line">Package ID: <code>com.toofanstudio.skydivefold</code> &bull; Support: <a href="mailto:toofanstudio.support@gmail.com">toofanstudio.support@gmail.com</a></p>
+          <p class="meta-line">
+            Package ID: <code>com.toofanstudio.skydivefold</code> &bull;
+            Support: <a href="mailto:toofanstudio.support@gmail.com">toofanstudio.support@gmail.com</a>
+          </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
-            <a class="btn btn-danger" href="delete-account.html">Account &amp; Data Deletion</a>
-            <a class="btn btn-secondary" href="terms.html">Terms of Service</a>
+            <a class="btn btn-primary" href="#hangar">Explore Hangar &amp; Maps</a>
+            <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+            <a class="btn btn-danger" href="delete-account.html">Account Deletion</a>
+          </div>
+        </div>
+
+        <div class="stage-3d-shell">
+          <div class="tilt-card hero-stage-card" data-tilt-card>
+            <div class="orbit-ring" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring-gold" aria-hidden="true"></div>
+
+            <div class="stage-visual">
+              <img
+                class="stage-app-icon"
+                src="assets/skydive-fold-icon.png"
+                alt="SkyDive Fold mobile game icon"
+                width="88"
+                height="88"
+                fetchpriority="high"
+              >
+              <img
+                class="stage-plane"
+                src="assets/sprites/plane_paper.svg"
+                alt="Folded paper plane glider flying through storm clouds"
+                width="136"
+                height="86"
+              >
+              <img class="stage-coin" src="assets/sprites/coin.svg" alt="" width="42" height="42">
+              <img class="stage-balloon" src="assets/sprites/water_balloon.svg" alt="" width="40" height="40">
+            </div>
+
+            <div class="stage-caption-bar">
+              <span>3 Worlds &bull; 5 Gliders</span>
+              <span>1.5x Desert Bonus</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="cards-grid" aria-label="Game highlights">
-      <article class="feature-box">
-        <h2>3 Distinct Maps</h2>
-        <p>Master Sunny Sky, navigate Giant Classroom fans and chalk hazards, and aim water balloons in Chaos Desert Storm.</p>
-      </article>
-      <article class="feature-box">
-        <h2>Guest or Cloud Play</h2>
-        <p>Play offline anytime in local Guest mode, or sign in with Google or Email to sync progress and join Global and Friends leaderboards.</p>
-      </article>
-      <article class="feature-box">
-        <h2>Player Privacy Control</h2>
-        <p>Players can edit their username or permanently delete their account and all cloud/local data directly inside Settings or via our deletion page.</p>
-      </article>
+    <section class="section-card" aria-labelledby="maps-heading">
+      <div class="section-head">
+        <h2 id="maps-heading">Flight Arenas</h2>
+        <span class="section-tag">High-Speed Progression</span>
+      </div>
+      <div class="arenas-grid">
+        <article class="tilt-card arena-card arena-sky" data-tilt-card>
+          <div class="arena-top">
+            <span class="arena-tier">MAP 01 &bull; EASY</span>
+            <span class="arena-mult">1.0x COINS</span>
+          </div>
+          <h3>Sunny Sky</h3>
+          <p>Pure daylight aerodynamics. Thread brick sky-gates, weave past storm clouds and mines, and build speed streaks.</p>
+        </article>
+
+        <article class="tilt-card arena-card arena-class" data-tilt-card>
+          <div class="arena-top">
+            <span class="arena-tier">MAP 02 &bull; MEDIUM</span>
+            <span class="arena-mult">1.25x COINS</span>
+          </div>
+          <h3>Giant Classroom</h3>
+          <p>Dodge towering book stacks, ride spinning ceiling fan wind zones, sway past hanging lamps, and evade chalk darts.</p>
+        </article>
+
+        <article class="tilt-card arena-card arena-desert" data-tilt-card>
+          <div class="arena-top">
+            <span class="arena-tier">MAP 03 &bull; PRO</span>
+            <span class="arena-mult">1.5x COINS</span>
+          </div>
+          <h3>Chaos Desert Storm</h3>
+          <p>Survive heavy gravity zones, sand gusts, swooping desert birds, and drop trajectory-aimed Water Balloons from any angle.</p>
+        </article>
+      </div>
     </section>
 
-    <section class="section-card">
-      <h2>Official App Policies &amp; Support</h2>
-      <p>Use the links below to review how SkyDive Fold handles player data, child safety settings, terms of use, and account deletion:</p>
-      <ul class="doc-list">
-        <li><a href="privacy.html">Privacy Policy for SkyDive Fold</a> — explains authentication, leaderboard storage, age safety settings, and third-party services.</li>
-        <li><a href="delete-account.html">Account &amp; Data Deletion Guide</a> — step-by-step instructions to delete your account inside the app or request web/email deletion.</li>
-        <li><a href="terms.html">Terms &amp; Conditions</a> — rules for fair play, virtual game currency, and service availability.</li>
-      </ul>
+    <section id="hangar" class="section-card" aria-labelledby="hangar-heading">
+      <div class="section-head">
+        <h2 id="hangar-heading">Interactive Glider Hangar</h2>
+        <span class="section-tag">5 Unlockable Aircraft</span>
+      </div>
+
+      <div class="hangar-tabs" role="group" aria-label="Choose a glider to inspect">
+        <button class="hangar-tab is-active" type="button" data-plane-id="paper" aria-pressed="true">Paper Glider</button>
+        <button class="hangar-tab" type="button" data-plane-id="red" aria-pressed="false">Red Stunt Jet</button>
+        <button class="hangar-tab" type="button" data-plane-id="stealth" aria-pressed="false">Stealth Wing</button>
+        <button class="hangar-tab" type="button" data-plane-id="gold" aria-pressed="false">Golden Baron</button>
+        <button class="hangar-tab" type="button" data-plane-id="cyber" aria-pressed="false">Cyber Glider</button>
+      </div>
+
+      <div class="hangar-grid">
+        <div id="hangar-stage" class="hangar-stage tilt-card" data-tilt-card>
+          <span id="hangar-plane-badge" class="studio-pill">STARTER • FREE</span>
+          <img
+            id="hangar-plane-img"
+            src="assets/sprites/plane_paper.svg"
+            alt="Crisp folded white Paper Glider sprite"
+            width="152"
+            height="96"
+          >
+        </div>
+
+        <div>
+          <h3 id="hangar-plane-name">Paper Glider</h3>
+          <p id="hangar-plane-perk">Classic &amp; nimble origami aerodynamics balanced for every world.</p>
+
+          <div class="hangar-stats">
+            <div class="stat-row">
+              <span class="stat-label">Climb Response</span>
+              <div class="stat-track"><div id="stat-climb" class="stat-fill"></div></div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Evasion &amp; Hitbox</span>
+              <div class="stat-track"><div id="stat-stealth" class="stat-fill"></div></div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Coin Multiplier</span>
+              <div class="stat-track"><div id="stat-greed" class="stat-fill"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="security-heading">
+      <div class="section-head">
+        <h2 id="security-heading">Player Safety, Fair Play &amp; Web Security</h2>
+        <span class="section-tag">Transparent Compliance</span>
+      </div>
+      <div class="shield-grid">
+        <article class="shield-item">
+          <h3>Verified Account Deletion</h3>
+          <p>Delete your account and all cloud/local data immediately inside Settings or via our dedicated <a href="delete-account.html">Account Deletion page</a>.</p>
+        </article>
+        <article class="shield-item">
+          <h3>Child-Safe Age Handling</h3>
+          <p>Players under 13 are flagged for non-personalized, child-directed handling as documented in our <a href="privacy.html">Privacy Policy</a>.</p>
+        </article>
+        <article class="shield-item">
+          <h3>Hardened Static Site</h3>
+          <p>Enforces strict CSP script/connection isolation, zero third-party trackers, sanitized inputs, and <a href=".well-known/security.txt">RFC 9116 security contact</a>.</p>
+        </article>
+      </div>
+      <p class="meta-line">
+        Policies &amp; Docs: <a href="privacy.html">Privacy Policy</a> &bull;
+        <a href="delete-account.html">Delete Account</a> &bull;
+        <a href="terms.html">Terms of Service</a>
+      </p>
     </section>
   </main>
 
@@ -90,6 +217,7 @@
       <a href="privacy.html">Privacy Policy</a>
       <a href="delete-account.html">Delete Account</a>
       <a href="terms.html">Terms</a>
+      <a href=".well-known/security.txt">Security.txt</a>
       <a href="mailto:toofanstudio.support@gmail.com">Contact Support</a>
     </div>
   </footer>

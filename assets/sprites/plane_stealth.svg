@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 120 70">
+  <!-- Stealth Wing (sleek & compact) -->
+  <polygon points="16,22 112,35 16,48 34,35" fill="#1E293B" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="34,35 112,35 28,44" fill="#334155"/>
+  <polygon points="56,31 82,35 56,39" fill="#38BDF8" stroke="#0F172A" stroke-width="1.8"/>
+  <line x1="22" y1="26" x2="90" y2="35" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="18" cy="35" r="4" fill="#38BDF8"/>
+</svg>
