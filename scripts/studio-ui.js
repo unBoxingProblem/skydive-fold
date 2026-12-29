@@ -7,32 +7,10 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // -------------------------------------------------------------------------
-  // 1. Accessible FX Pause/Play Toggle (WCAG 2.2.2)
-  // -------------------------------------------------------------------------
-  let fxPaused = prefersReducedMotion;
-  const fxBtn = document.getElementById("fx-toggle-btn");
-  const rootEl = document.documentElement;
-
-  function applyFxState() {
-    rootEl.classList.toggle("fx-paused", fxPaused);
-    if (fxBtn) {
-      fxBtn.textContent = fxPaused ? "Play 3D FX" : "Pause 3D FX";
-    }
-    window.dispatchEvent(new CustomEvent("toofan:fx-toggle", { detail: { paused: fxPaused } }));
-  }
-
-  if (fxBtn) {
-    applyFxState();
-    fxBtn.addEventListener("click", function () {
-      fxPaused = !fxPaused;
-      applyFxState();
-    });
-  }
-
-  // -------------------------------------------------------------------------
-  // 2. Interactive 3D Perspective Card Tilt (Compositor Transform + CSS Props)
+  // 1. Interactive 3D Perspective Card Tilt (Compositor Transform + CSS Props)
   // -------------------------------------------------------------------------
   const canHoverTilt =
+    !prefersReducedMotion &&
     typeof window.matchMedia === "function" &&
     window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -40,7 +18,6 @@
     const tiltCards = document.querySelectorAll("[data-tilt-card]");
     tiltCards.forEach(function (card) {
       card.addEventListener("pointermove", function (event) {
-        if (fxPaused) return;
         const rect = card.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) return;
         const nx = (event.clientX - rect.left) / rect.width;

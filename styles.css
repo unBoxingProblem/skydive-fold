@@ -303,26 +303,6 @@
     text-decoration-thickness: 2px;
   }
 
-  .fx-btn {
-    min-block-size: 2.75rem;
-    padding-inline: 0.85rem;
-    border-radius: 0.6rem;
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    background: rgba(251, 191, 36, 0.1);
-    color: var(--gold);
-    font-size: 0.82rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .fx-btn:hover {
-    background: rgba(251, 191, 36, 0.22);
-    border-color: var(--gold);
-  }
-
   .main-content {
     flex: 1;
     inline-size: 100%;
@@ -454,10 +434,6 @@
     transform: translateY(-2px);
   }
 
-  .fx-paused .btn:hover {
-    transform: none;
-  }
-
   .btn-primary {
     background: linear-gradient(135deg var(--in-oklab), #0284c7, #2563eb);
     color: #ffffff;
@@ -502,11 +478,6 @@
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition: transform 0.22s ease-out;
     will-change: transform;
-  }
-
-  .fx-paused .tilt-card {
-    transform: none;
-    transition: none;
   }
 
   .hero-stage-card {
@@ -564,12 +535,6 @@
     .stage-coin {
       animation: coinBob 3s ease-in-out infinite;
     }
-  }
-
-  .fx-paused .orbit-ring,
-  .fx-paused .stage-plane,
-  .fx-paused .stage-coin {
-    animation: none;
   }
 
   @keyframes spinSlow {
