@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#0284C7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arcCyan" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="boltFill" x1="35%" y1="10%" x2="65%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle storm core glow -->
+  <circle cx="128" cy="128" r="112" fill="url(#eyeGlow)"/>
+
+  <!-- Outer sweeping cyclone arms -->
+  <path d="M128 24 C185 24 232 71 232 128 C232 161 216 191 191 210 C206 184 211 154 204 126 C195 88 164 56 122 50 C96 47 71 57 54 74 C72 44 98 24 128 24 Z" fill="url(#arcCyan)"/>
+  <path d="M128 232 C71 232 24 185 24 128 C24 95 40 65 65 46 C50 72 45 102 52 130 C61 168 92 200 134 206 C160 209 185 199 202 182 C184 212 158 232 128 232 Z" fill="url(#arcCyan)" opacity="0.92"/>
+
+  <!-- Inner high-speed vortex arcs -->
+  <path d="M74 96 C90 68 125 57 157 68 C184 77 199 102 197 128 C187 104 166 86 140 82 C113 78 88 85 74 96 Z" fill="#7DD3FC"/>
+  <path d="M182 160 C166 188 131 199 99 188 C72 179 57 154 59 128 C69 152 90 170 116 174 C143 178 168 171 182 160 Z" fill="#7DD3FC"/>
+
+  <!-- Central storm ring -->
+  <circle cx="128" cy="128" r="46" stroke="#38BDF8" stroke-width="4" stroke-opacity="0.65"/>
+
+  <!-- Sharp central lightning bolt -->
+  <path d="M142 46 L86 134 L124 134 L110 210 L172 118 L132 118 Z" fill="url(#boltFill)" stroke="#38BDF8" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>

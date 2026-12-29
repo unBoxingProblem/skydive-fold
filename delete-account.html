@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account &amp; Data Deletion | SkyDive Fold — Toofan Studio</title>
+  <meta name="description" content="How to permanently delete your SkyDive Fold account and all player data in-app or outside the app.">
+  <link rel="icon" type="image/png" href="assets/skydive-fold-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/toofan-emblem.svg" alt="" width="36" height="36">
+        <span>
+          SkyDive Fold
+          <span class="brand-studio">Toofan Studio</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="delete-account.html" aria-current="page">Delete Account</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero-card">
+      <p class="eyebrow">Google Play Data Safety</p>
+      <h1 id="main-content" tabindex="-1">Delete Your SkyDive Fold Account &amp; Data</h1>
+      <p class="lead">
+        You can permanently delete your <strong>SkyDive Fold</strong> (<code>com.toofanstudio.skydivefold</code>) account and all associated cloud and local data either immediately inside the game or from the web if you no longer have the game installed.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <h2>Option 1: Instant In-App Deletion (Recommended)</h2>
+      <p>Follow these steps inside SkyDive Fold while connected to the internet:</p>
+      <ol class="doc-list">
+        <li>Open <strong>SkyDive Fold</strong> on your Android device.</li>
+        <li>Tap the <strong>Settings</strong> button on the Main Menu (or Pause menu).</li>
+        <li>Scroll to the bottom Account bar and tap the red <strong>DELETE ACCOUNT</strong> button (or <strong>DELETE DATA</strong> if playing in Guest mode).</li>
+        <li>Review the warning and tap <strong>DELETE FOREVER</strong> to confirm.</li>
+      </ol>
+      <div class="callout-danger">
+        <strong>Immediate &amp; Permanent:</strong> In-app account deletion immediately erases your cloud authentication account and database records, clears local device save files, and cannot be reversed.
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Option 2: Request Deletion Outside the App</h2>
+      <p>
+        If you already uninstalled SkyDive Fold or cannot sign in on your device, submit a deletion request to our support team at <a href="mailto:toofanstudio.support@gmail.com">toofanstudio.support@gmail.com</a>. Requests are processed within <strong>7 days</strong>.
+      </p>
+
+      <form class="request-form" id="delete-request-form" novalidate aria-labelledby="form-heading">
+        <h3 id="form-heading">Prepare Your Deletion Email</h3>
+
+        <div class="field">
+          <label for="req-email">Registered account email <span aria-hidden="true">*</span></label>
+          <input
+            type="email"
+            id="req-email"
+            name="email"
+            inputmode="email"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            aria-describedby="email-hint email-error"
+            required
+          >
+          <span id="email-hint" class="hint">Enter the Gmail or email address used to sign in to SkyDive Fold.</span>
+          <span id="email-error" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="req-username">In-game username (optional)</label>
+          <input
+            type="text"
+            id="req-username"
+            name="username"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="16"
+            enterkeyhint="done"
+            aria-describedby="username-hint"
+          >
+          <span id="username-hint" class="hint">3&ndash;16 characters (letters, numbers, or underscore) if remembered.</span>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-danger">Open Deletion Request Email</button>
+        </div>
+
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="section-card">
+      <h2>What Data Is Deleted vs. Retained</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Account Deletion Data Handling Summary</caption>
+          <thead>
+            <tr>
+              <th scope="col">Data Type</th>
+              <th scope="col">Action on Deletion</th>
+              <th scope="col">Timeline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Authentication account (email, user ID, tokens)</td>
+              <td>Permanently deleted from Supabase Auth</td>
+              <td>Immediate (in-app) / &le; 7 days (email request)</td>
+            </tr>
+            <tr>
+              <td>Profile (username, age, coins, unlocked planes, skins, trails, upgrades, HUD settings)</td>
+              <td>Permanently deleted via cascade</td>
+              <td>Immediate (in-app) / &le; 7 days (email request)</td>
+            </tr>
+            <tr>
+              <td>Global &amp; Friends leaderboards and friend requests</td>
+              <td>Permanently removed from all 3 map leaderboards</td>
+              <td>Immediate (in-app) / &le; 7 days (email request)</td>
+            </tr>
+            <tr>
+              <td>Daily missions, login streak history &amp; virtual purchase logs</td>
+              <td>Permanently deleted</td>
+              <td>Immediate (in-app) / &le; 7 days (email request)</td>
+            </tr>
+            <tr>
+              <td>Local device saves (<code>auth.cfg</code>, <code>save.cfg</code>, <code>retention_save.cfg</code>)</td>
+              <td>Removed on-device (or when uninstalling)</td>
+              <td>Immediate (in-app)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta-line">No personal gameplay or profile data is retained after account deletion is completed.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Toofan Studio &bull; SkyDive Fold</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:toofanstudio.support@gmail.com">Contact Support</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SUPPORT_EMAIL = "toofanstudio.support@gmail.com";
+      const form = document.getElementById("delete-request-form");
+      const emailInput = document.getElementById("req-email");
+      const usernameInput = document.getElementById("req-username");
+      const emailError = document.getElementById("email-error");
+      const statusEl = document.getElementById("form-status");
+      let emailTouched = false;
+
+      function validateEmail() {
+        const val = emailInput.value.trim();
+        if (!val) {
+          emailError.textContent = "Please enter the email address linked to your account.";
+          emailInput.setAttribute("aria-invalid", "true");
+          return false;
+        }
+        if (!emailInput.checkValidity()) {
+          emailError.textContent = "Please enter a valid email address (example: name@gmail.com).";
+          emailInput.setAttribute("aria-invalid", "true");
+          return false;
+        }
+        emailError.textContent = "";
+        emailInput.removeAttribute("aria-invalid");
+        return true;
+      }
+
+      emailInput.addEventListener("blur", function () {
+        emailTouched = true;
+        validateEmail();
+      });
+
+      emailInput.addEventListener("input", function () {
+        if (emailTouched || emailInput.hasAttribute("aria-invalid")) {
+          validateEmail();
+        }
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        emailTouched = true;
+        if (!validateEmail()) {
+          emailInput.focus();
+          return;
+        }
+        const playerEmail = emailInput.value.trim();
+        const playerName = usernameInput.value.trim() || "Not specified";
+        const subject = encodeURIComponent("Delete SkyDive Fold Account Request");
+        const body = encodeURIComponent(
+          "Hello Toofan Studio,\n\n" +
+          "Please permanently delete my SkyDive Fold account and all associated data.\n\n" +
+          "Registered Email: " + playerEmail + "\n" +
+          "In-game Username: " + playerName + "\n" +
+          "App Package: com.toofanstudio.skydivefold\n\n" +
+          "I understand this deletion is permanent and cannot be undone."
+        );
+        statusEl.textContent = "Opening your email app with a pre-filled deletion request to " + SUPPORT_EMAIL + ".";
+        window.location.href = "mailto:" + SUPPORT_EMAIL + "?subject=" + subject + "&body=" + body;
+      });
+    })();
+  </script>
+</body>
+</html>
