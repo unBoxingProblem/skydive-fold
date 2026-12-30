@@ -50,7 +50,7 @@
         <span class="studio-pill cyan">Toofan Studio</span>
       </div>
       <h1 id="main-content" class="hero-title-gradient" tabindex="-1">Privacy Policy</h1>
-      <p class="meta-line">Effective Date: December 29, 2026 &bull; App: SkyDive Fold &bull; Package: <code>com.toofanstudio.skydivefold</code></p>
+      <p class="meta-line">Effective Date: December 30, 2026 &bull; App: SkyDive Fold &bull; Package: <code>com.toofanstudio.skydivefold</code></p>
       <p class="lead">
         Toofan Studio respects your privacy. This Privacy Policy explains what information <strong>SkyDive Fold</strong> collects, why we use it, how it is protected, and how you can delete your account and data at any time.
       </p>
@@ -71,6 +71,11 @@
         <li><strong>Gameplay &amp; Progression Data:</strong> Virtual coin balance, high scores, survival times per map, unlocked planes, maps, skins, trails, upgrade levels, daily mission progress, login streak status, HUD layout preferences, and purchase logs for virtual items.</li>
         <li><strong>Social Connections:</strong> Friend requests and accepted friend relationships linked to your user ID.</li>
       </ul>
+
+      <h3>C. Advertising &amp; Device Diagnostics</h3>
+      <p>
+        Ad-supported releases of SkyDive Fold integrate <strong>Google Mobile Ads (AdMob)</strong> for optional rewarded video ads and periodic interstitial ads. Depending on your age setting, AdMob may process your device Advertising ID (<code>AD_ID</code>), approximate IP-based region, basic crash/performance diagnostics, and ad interaction metrics to deliver, cap, and measure ads. Players under 13 receive strictly non-personalized, G-rated ads only.
+      </p>
     </section>
 
     <section class="section-card">
@@ -88,7 +93,7 @@
     <section class="section-card">
       <h2>3. Children's Privacy &amp; Age Safety</h2>
       <p>
-        During profile setup, players enter their age. If a player indicates an age under <strong>13</strong>, SkyDive Fold flags the session as child-safe (<code>is_child_user = true</code>) so any future ad-enabled release automatically configures ad requests for child-directed treatment and strictly non-personalized ads (no behavioral ad targeting).
+        During profile setup, players enter their age. Ad initialization is deferred until profile and age setup completes. If a player indicates an age under <strong>13</strong>, SkyDive Fold flags the session as child-safe (<code>is_child_user = true</code>) and configures Google AdMob for child-directed treatment, G-rated content filtering, and strictly non-personalized ads (no behavioral ad targeting).
       </p>
       <p>
         If you are a parent or guardian and believe your child created a cloud account without your consent, please follow our <a href="delete-account.html">Account Deletion guide</a> or email <a href="mailto:toofanstudio.support@gmail.com">toofanstudio.support@gmail.com</a> for immediate removal.
@@ -101,7 +106,7 @@
       <ul class="doc-list">
         <li><strong>Supabase:</strong> Provides encrypted HTTPS authentication and PostgreSQL database storage protected by Row-Level Security (RLS), ensuring users can only modify their own profiles, friends, and scores.</li>
         <li><strong>Google Sign-In / Android Credential Manager:</strong> Used only when you explicitly tap Sign in with Google.</li>
-        <li><strong>Google AdMob (when enabled in ad-supported builds):</strong> Current ad-free testing builds disable ads entirely. In ad-supported releases, Google AdMob may collect standard advertising identifiers or device diagnostics subject to <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a> and our under-13 non-personalized ad flags.</li>
+        <li><strong>Google AdMob:</strong> Used in ad-supported and testing builds to display optional rewarded ads and periodic interstitials (testing releases use Google's official test ad units). Subject to <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a> and our pre-initialization age gate / under-13 non-personalized ad protections.</li>
       </ul>
     </section>
 
