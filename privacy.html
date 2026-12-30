@@ -63,8 +63,8 @@
         If you choose <strong>Play as Guest</strong>, your nickname, age setting, coins, unlocked items, missions, and best scores are stored strictly on your device. Guest mode does not create a cloud account or upload personal data to our backend servers.
       </p>
 
-      <h3>B. Signed-In Accounts (Google Sign-In or Email)</h3>
-      <p>If you choose to sign in with Google or Email/Password to enable cloud sync, friends, and global leaderboards, we store:</p>
+      <h3>B. Signed-In Accounts (13+ Only — Google Sign-In or Email)</h3>
+      <p>Cloud accounts, sync, friends, and global leaderboards require players to be at least <strong>13 years old</strong>. If an eligible player signs in with Google or Email/Password, we store:</p>
       <ul class="doc-list">
         <li><strong>Account Credentials:</strong> Your email address and unique authentication user ID managed securely through Supabase Auth. We only request basic Google sign-in identity tokens to verify your account.</li>
         <li><strong>Player Profile:</strong> Your chosen display username (visible on leaderboards and friend lists) and your self-entered age (used solely to determine child-safe / non-personalized ad settings).</li>
@@ -93,7 +93,7 @@
     <section class="section-card">
       <h2>3. Children's Privacy &amp; Age Safety</h2>
       <p>
-        During profile setup, players enter their age. Ad initialization is deferred until profile and age setup completes. If a player indicates an age under <strong>13</strong>, SkyDive Fold flags the session as child-safe (<code>is_child_user = true</code>) and configures Google AdMob for child-directed treatment, G-rated content filtering, and strictly non-personalized ads (no behavioral ad targeting).
+        During profile setup, players enter their age neutrally before any ad SDK is initialized. Cloud accounts, leaderboards, and friend features require age <strong>13 or older</strong>. If a player indicates an age under <strong>13</strong>, no cloud profile or personal data is saved on our servers (any temporary auth session is immediately cleared), the player remains strictly in offline Guest mode (<code>is_child_user = true</code>), and Google AdMob is configured for child-directed treatment, G-rated content filtering, and strictly non-personalized ads (no behavioral ad targeting).
       </p>
       <p>
         If you are a parent or guardian and believe your child created a cloud account without your consent, please follow our <a href="delete-account.html">Account Deletion guide</a> or email <a href="mailto:toofanstudio.support@gmail.com">toofanstudio.support@gmail.com</a> for immediate removal.
